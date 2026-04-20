@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HarshFin Consulting & Associates</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --gold:#C9A84C; --gold-l:#E8C97A; --gold-d:#7A5E1E;
+  --bg:#09090F; --bg2:#101018; --bg3:#16162A; --bg4:#1E1E32;
+  --cream:#F0EAD8; --cream2:#C8C0AC;
+  --txt:#B8B2A4; --dim:#6A6560;
+  --border:rgba(201,168,76,0.15);
+  --green:#4CAF7A; --red:#E05555;
+  --r:16px; --rs:10px;
+}
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--txt); font-family:'DM Sans',sans-serif; font-size:15px; line-height:1.75; overflow-x:hidden; }
+nav { position:fixed; top:0; left:0; right:0; z-index:999; display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:rgba(9,9,15,0.92); backdrop-filter:blur(24px); border-bottom:1px solid var(--border); }
+.logo { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; color:var(--gold); letter-spacing:.5px; }
+.logo span { color:var(--cream); }
+.nav-btn { background:linear-gradient(135deg,var(--gold),var(--gold-d)); color:var(--bg); border:none; padding:9px 18px; border-radius:50px; font-family:'DM Sans',sans-serif; font-weight:700; font-size:13px; cursor:pointer; }
+#hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:100px 22px 60px; background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(201,168,76,0.14) 0%,transparent 70%), radial-gradient(ellipse 60% 40% at 90% 90%,rgba(74,127,165,0.07) 0%,transparent 60%), var(--bg); }
+.tag { display:inline-flex; align-items:center; gap:8px; background:rgba(201,168,76,0.08); border:1px solid var(--border); border-radius:50px; padding:6px 14px; font-size:11px; font-weight:600; color:var(--gold); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:24px; }
+.tag-dot { width:6px; height:6px; background:var(--gold); border-radius:50%; animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+h1 { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:300; line-height:1.15; color:var(--cream); letter-spacing:-.5px; margin-bottom:18px; }
+h1 em { font-style:italic; color:var(--gold); }
+.hero-sub { font-size:15px; color:var(--txt); line-height:1.85; margin-bottom:32px; }
+.hero-sub strong { color:var(--gold-l); font-weight:600; }
+.stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:34px; }
+.stat { background:var(--bg3); border:1px solid var(--border); border-radius:var(--rs); padding:14px 8px; text-align:center; }
+.stat-n { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; color:var(--gold); line-height:1; }
+.stat-l { font-size:10px; color:var(--dim); margin-top:4px; letter-spacing:.5px; }
+.btn { display:block; width:100%; padding:16px; border-radius:50px; font-family:'DM Sans',sans-serif; font-weight:700; font-size:15px; text-align:center; cursor:pointer; border:none; text-decoration:none; transition:transform .15s,box-shadow .15s; }
+.btn:active { transform:scale(.97); }
+.btn-g { background:linear-gradient(135deg,var(--gold),var(--gold-d)); color:var(--bg); box-shadow:0 8px 32px rgba(201,168,76,.28); margin-bottom:12px; }
+.btn-o { background:transparent; color:var(--gold); border:1.5px solid var(--border); }
+section { position:relative; z-index:1; padding:60px 22px; }
+.sec-badge { display:inline-block; background:rgba(201,168,76,.07); border:1px solid var(--border); border-radius:50px; padding:4px 13px; font-size:10px; font-weight:700; color:var(--gold); letter-spacing:1.8px; text-transform:uppercase; margin-bottom:12px; }
+h2 { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:600; color:var(--cream); line-height:1.2; margin-bottom:12px; }
+h2 em { font-style:italic; color:var(--gold); }
+.intro { color:var(--dim); font-size:14px; line-height:1.8; margin-bottom:28px; }
+.hr { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); margin:0 22px; }
+#about { background:radial-gradient(ellipse 70% 50% at 10% 60%,rgba(74,127,165,.05) 0%,transparent 60%), var(--bg2); }
+.pts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0; }
+.pt { background:var(--bg3); border:1px solid var(--border); border-radius:var(--rs); padding:14px 12px; display:flex; align-items:center; gap:10px; font-size:13px; font-weight:500; color:var(--cream2); }
+.pt-ico { font-size:18px; flex-shrink:0; }
+.goal-box { background:var(--bg3); border:1px solid var(--border); border-radius:var(--r); padding:22px; margin-top:18px; }
+.goal-box h3 { font-family:'Cormorant Garamond',serif; font-size:19px; color:var(--gold); margin-bottom:14px; }
+.goal-item { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; font-size:14px; color:var(--txt); }
+.goal-item::before { content:'◆'; color:var(--gold); font-size:8px; margin-top:6px; flex-shrink:0; }
+#divisions { background:var(--bg); }
+.div-card { background:var(--bg3); border:1px solid var(--border); border-radius:var(--r); padding:22px; margin-bottom:14px; position:relative; overflow:hidden; }
+.div-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:linear-gradient(180deg,var(--gold),transparent); }
+.div-ico { width:42px; height:42px; background:rgba(201,168,76,.1); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:12px; }
+.div-name { font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:700; color:var(--gold-l); margin-bottom:8px; }
+.div-desc { font-size:14px; color:var(--txt); line-height:1.75; }
+#benefit { background:var(--bg2); }
+.ben-card { background:var(--bg3); border:1px solid var(--border); border-radius:var(--r); padding:20px; margin-bottom:12px; }
+.ben-title { font-size:15px; font-weight:700; color:var(--cream); margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.ben-title::before { content:''; width:8px; height:8px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+.ben-desc { font-size:14px; color:var(--txt); line-height:1.75; }
+#membership { background:var(--bg); }
+.mem-card { border-radius:var(--r); padding:26px; margin-bottom:18px; position:relative; overflow:hidden; }
+.mem-basic { background:var(--bg3); border:1px solid var(--border); }
+.mem-premium { background:linear-gradient(145deg,var(--bg3),rgba(201,168,76,.06)); border:1px solid rgba(201,168,76,.3); }
+.mem-elite { background:linear-gradient(145deg,#1A0E2E,rgba(201,168,76,.08)); border:1px solid rgba(201,168,76,.45); }
+.mem-badge { display:inline-block; background:rgba(201,168,76,.12); border:1px solid var(--border); border-radius:50px; padding:3px 12px; font-size:10px; font-weight:700; color:var(--gold); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px; }
+.mem-price { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:700; color:var(--gold); line-height:1; margin-bottom:6px; }
+.mem-price-label { font-size:12px; color:var(--dim); margin-bottom:18px; }
+.mem-h { font-size:12px; font-weight:700; color:var(--cream2); letter-spacing:1.2px; text-transform:uppercase; margin:16px 0 10px; }
+.mem-list { list-style:none; }
+.mem-list li { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--txt); margin-bottom:8px; line-height:1.6; }
+.mem-list li .chk { color:var(--green); flex-shrink:0; margin-top:2px; }
+.mem-list li .cross { color:var(--red); flex-shrink:0; margin-top:2px; }
+.com-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.com-box { background:rgba(201,168,76,.07); border:1px solid var(--border); border-radius:var(--rs); padding:12px; text-align:center; }
+.com-val { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; color:var(--gold); }
+.com-lbl { font-size:11px; color:var(--dim); margin-top:2px; }
+.disc-row { background:rgba(201,168,76,.06); border:1px solid var(--border); border-radius:var(--rs); padding:14px; margin-top:12px; display:flex; justify-content:space-between; align-items:center; }
+.disc-label { font-size:13px; color:var(--txt); }
+.disc-val { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; color:var(--gold); }
+#earning { background:linear-gradient(180deg,var(--bg2),var(--bg)); }
+.earn-list { list-style:none; margin-bottom:28px; }
+.earn-list li { display:flex; align-items:flex-start; gap:12px; padding:14px; background:var(--bg3); border:1px solid var(--border); border-radius:var(--rs); margin-bottom:10px; font-size:14px; color:var(--txt); }
+.earn-list li::before { content:'✦'; color:var(--gold); flex-shrink:0; font-size:12px; margin-top:2px; }
+.cta-box { background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04)); border:1px solid rgba(201,168,76,.3); border-radius:var(--r); padding:26px; text-align:center; }
+.cta-box h3 { font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--gold-l); margin-bottom:8px; }
+.cta-box p { font-size:14px; color:var(--txt); margin-bottom:20px; }
+#why { background:var(--bg2); }
+.why-formula { background:linear-gradient(135deg,var(--bg3),rgba(201,168,76,.06)); border:1px solid rgba(201,168,76,.25); border-radius:var(--r); padding:20px; margin:20px 0; }
+.why-formula p { font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:600; color:var(--gold-l); line-height:1.6; text-align:center; }
+.why-steps { list-style:none; counter-reset:step; }
+.why-steps li { counter-increment:step; display:flex; align-items:flex-start; gap:14px; margin-bottom:12px; font-size:14px; color:var(--txt); }
+.why-steps li::before { content:counter(step); background:linear-gradient(135deg,var(--gold),var(--gold-d)); color:var(--bg); width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
+#founder { background:var(--bg); }
+.founder-card { background:var(--bg3); border:1px solid var(--border); border-radius:var(--r); padding:24px; position:relative; overflow:hidden; }
+.founder-card::after { content:'"'; position:absolute; top:-10px; right:16px; font-family:'Cormorant Garamond',serif; font-size:120px; color:rgba(201,168,76,.07); line-height:1; pointer-events:none; }
+.founder-name { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; color:var(--gold); margin-bottom:4px; }
+.founder-role { font-size:12px; color:var(--dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px; }
+.founder-bio { font-size:14px; color:var(--txt); line-height:1.8; margin-bottom:14px; }
+.founder-book { background:rgba(201,168,76,.08); border:1px solid var(--border); border-radius:var(--rs); padding:12px 16px; display:flex; align-items:center; gap:12px; margin-top:14px; }
+.founder-book .book-ico { font-size:24px; }
+.founder-book p { font-size:13px; color:var(--txt); }
+.founder-book strong { color:var(--gold-l); }
+#contact { background:var(--bg2); }
+.contact-grid { display:grid; gap:12px; margin-bottom:28px; }
+.contact-item { background:var(--bg3); border:1px solid var(--border); border-radius:var(--rs); padding:16px 18px; display:flex; align-items:center; gap:14px; text-decoration:none; }
+.contact-ico { width:40px; height:40px; background:rgba(201,168,76,.1); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+.contact-txt p:first-child { font-size:11px; color:var(--dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:2px; }
+.contact-txt p:last-child { font-size:14px; color:var(--cream); font-weight:500; }
+footer { background:var(--bg); border-top:1px solid var(--border); padding:30px 22px; text-align:center; }
+.foot-logo { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; color:var(--gold); margin-bottom:8px; }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .6s ease,transform .6s ease; }
+.reveal.visible { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Harsh<span>Fin</span></div>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Call</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <h1>India's Top <em>Consulting,</em> Business Growth &amp; Freelancing Platform.</h1>
+  <p class="hero-sub">HarshFin offers more than <strong>300 business growth services</strong> and <strong>120+ crore targeted data</strong> (across 140+ categories) to run companies with structured systems and high-volume scaling. Within our multi-divisional business model, we teach, guide and train young professionals to become successful freelancers &amp; entrepreneurs.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-n">300+</div><div class="stat-l">Services</div></div>
+    <div class="stat"><div class="stat-n">120cr+</div><div class="stat-l">Data Points</div></div>
+    <div class="stat"><div class="stat-n">140+</div><div class="stat-l">Categories</div></div>
+  </div>
+  <a href="#membership" class="btn btn-g">Join &amp; Start Earning</a>
+  <a href="#about" class="btn btn-o">Learn More</a>
+</section>
+
+<div class="hr"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="sec-badge">About Us</div>
+    <h2>What is HarshFin <em>Consulting</em> &amp; Associates?</h2>
+    <p class="intro">HarshFin Consulting and Associates is a fast-growing startup for small to large businesses, startups, students and professionals from all domains to confidently thrive in the professional world. Along with consulting, we have integrated multiple business solutions.</p>
+  </div>
+  <div class="pts reveal">
+    <div class="pt"><span class="pt-ico">🗂️</span>Planning</div>
+    <div class="pt"><span class="pt-ico">♟️</span>Strategy Creation</div>
+    <div class="pt"><span class="pt-ico">📣</span>Marketing</div>
+    <div class="pt"><span class="pt-ico">⚙️</span>Automation Systems</div>
+    <div class="pt"><span class="pt-ico">✅</span>Verified Leads</div>
+    <div class="pt"><span class="pt-ico">📊</span>Results Measurement</div>
+  </div>
+  <div class="goal-box reveal">
+    <h3>Primary Goals</h3>
+    <div class="goal-item">The company focuses on long-term business growth through its step-by-step framework — starting from analyzing client's requirements, execution and regular optimization.</div>
+    <div class="goal-item">Make client's business growth faster and easier.</div>
+    <div class="goal-item">Help job-seekers learn and earn.</div>
+
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- DIVISIONS -->
+<section id="divisions">
+  <div class="reveal">
+    <div class="sec-badge">Our Ecosystem</div>
+    <h2>HarshFin's Business <em>Divisions</em></h2>
+    <p class="intro">Our company operates using multi-structured divisions, to meet the requirements of all target audiences.</p>
+  </div>
+  <div class="div-card reveal">
+    <div class="div-ico">🏢</div>
+    <div class="div-name">HarshFin ProServices</div>
+    <p class="div-desc">Includes 300+ premium services for all businesses to run &amp; execute everyday operations with minimal efforts. These include — GST Filing, Accounting, Business Setup support, digital marketing services, etc.</p>
+  </div>
+  <div class="div-card reveal">
+    <div class="div-ico">🎯</div>
+    <div class="div-name">HarshFin ImpactLink</div>
+    <p class="div-desc">This segment guides businesses about potential customers by offering Advanced lead generation &amp; database solutions. We filter out data based on — location preference, domain, Quantity and customized criteria (age, qualification), etc.</p>
+  </div>
+  <div class="div-card reveal">
+    <div class="div-ico">📚</div>
+    <div class="div-name">HarshFin LearnTogether</div>
+    <p class="div-desc">Students, job-seekers and freelancers can think of HarshFin as their Teacher + Personal Career guide in starting their professional journey. We prepare you to get your first paycheck by equipping you with money-earning skills.</p>
+  </div>
+  <div class="div-card reveal">
+    <div class="div-ico">🤖</div>
+    <div class="div-name">HarshFin SmartSync</div>
+    <p class="div-desc">This division aims to automate business processes using advanced AI tools &amp; technologies. We assist with the complete set-up process to speed up the operations. It includes — CRM and automation services India, Funnel Design, Workflow automation, etc.</p>
+  </div>
+  <div class="div-card reveal">
+    <div class="div-ico">👑</div>
+    <div class="div-name">HarshFin Crown Prime</div>
+    <p class="div-desc">Our Premium partnership division for large businesses, offering customized growth strategies with special attention. Consider this as our VIP service to suit specific business needs, focusing on long-term revenue profits.</p>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- WHO BENEFITS -->
+<section id="benefit">
+  <div class="reveal">
+    <div class="sec-badge">Who We Serve</div>
+    <h2>Who Can <em>Benefit</em> from HarshFin?</h2>
+  </div>
+  <div class="ben-card reveal">
+    <div class="ben-title">Startups &amp; Aspiring Entrepreneurs</div>
+    <p class="ben-desc">We believe in every vision and idea and can turn it into a profitable business with experienced guidance, complete setup support and growth-driven strategies.</p>
+  </div>
+  <div class="ben-card reveal">
+    <div class="ben-title">Small Businesses</div>
+    <p class="ben-desc">Get leads and convert them, streamline everyday tasks using our 300+ business services.</p>
+  </div>
+  <div class="ben-card reveal">
+    <div class="ben-title">Large Companies</div>
+    <p class="ben-desc">Scale your revenue through our advanced CRM systems, online databases, strategic growth consultations and more.</p>
+  </div>
+  <div class="ben-card reveal">
+    <div class="ben-title">Businesses Searching Quality Leads &amp; Verified Data</div>
+    <p class="ben-desc">Gain access to domain and city targeted B2C and B2B databases to boost revenue.</p>
+  </div>
+  <div class="ben-card reveal">
+    <div class="ben-title">Freelancers &amp; Working Professionals</div>
+    <p class="ben-desc">Boost current income by learning new skills &amp; get access to more freelancing projects with the comfort of your home.</p>
+  </div>
+  <div class="ben-card reveal">
+    <div class="ben-title">Students &amp; Freshers</div>
+    <p class="ben-desc">Learn demanding skills, complete internships &amp; training to gain practical exposure &amp; earn in real-time.</p>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="reveal">
+    <div class="sec-badge">Joining Model</div>
+    <h2>HarshFin <em>Membership</em> Tiers</h2>
+    <p class="intro">Purpose: To introduce popular Work-From-Home earning opportunities, develop industry-related skills, reward with high commissions, and help establish successful E-commerce businesses.</p>
+  </div>
+
+  <!-- BASIC -->
+  <div class="mem-card mem-basic reveal">
+    <div class="mem-badge">1 · Basic Membership</div>
+    <div class="mem-price">₹999</div>
+    <div class="mem-price-label">One-time membership</div>
+    <div class="mem-h">Beneficial For</div>
+    <ul class="mem-list">
+      <li><span class="chk">✓</span>Beginners and students with no working experience.</li>
+      <li><span class="chk">✓</span>Dedicated Individuals ready to become their own boss.</li>
+    </ul>
+    <div class="mem-h">Features</div>
+    <ul class="mem-list">
+      <li><span class="chk">✓</span>Weekly FREE consultation calls</li>
+      <li><span class="chk">✓</span>Detailed Catalog preview</li>
+      <li><span class="chk">✓</span>Includes Work-From-Home business guides</li>
+      <li><span class="chk">✓</span>Our community access and regular feedback on performance</li>
+    </ul>
+    <div class="mem-h">Commissions %</div>
+    <div class="com-row">
+      <div class="com-box"><div class="com-val">5%</div><div class="com-lbl">ImpactLink</div></div>
+      <div class="com-box"><div class="com-val">10%</div><div class="com-lbl">Course Resell</div></div>
+    </div>
+    <div class="disc-row"><span class="disc-label">ProServices Discount</span><span class="disc-val">10%</span></div>
+    <div class="mem-h">What You Will Get</div>
+    <ul class="mem-list">
+      <li><span class="chk">✓</span>Work on building your freelancing journey.</li>
+      <li><span class="chk">✓</span>Hands-on experience of working in the E-commerce sector.</li>
+      <li><span class="chk">✓</span>Real chance to earn via commissions.</li>
+      <li><span class="cross">✗</span>Does not include advanced support.</li>
+    </ul>
+  </div>
+
+  <!-- PREMIUM -->
+  <div class="mem-card mem-premium reveal">
+    <div class="mem-badge">2 · Premium Membership</div>
+    <div class="mem-price">₹2,499</div>
+    <div class="mem-price-label">One-time membership</div>
+    <div class="mem-h">Beneficial For</div>
+    <ul class="mem-list">
+      <li><span class="chk">✓</span>Students committed to learning both money-making &amp; business-running skills.</li>
+    </ul>
+    <div class="mem-h">Features</div>
+    <ul class="mem-list">
+      <li><span class="chk">✓</span>Weekly consultation call + Real-time work assignments</li>
+      <li><span class="chk">✓</span>Access to our beginner catalog</li>
+      <li><span class="chk">✓</span>E-commerce strategy PDF</li>
+      <li><span class="chk">✓</span>1-1 Priority support &amp; doubt-clearing sessions</li>
+      <li><span class="chk">✓</span>Profile branding audit</li>
+    </ul>
+    <div class="mem-h">Commissions</div>
+    <div class="com-row">
+      <div class="com-box"><div class="com-val">7%</div><div class="com-lbl">ImpactLink</div></div>
+      <div class="com-box"><div class="com-val">15%</div><div class="com-lbl">Course Resell</div></div>
+    </div>
+    <div class="disc-row"><span class="disc-label">ProServices Discount</span><span class="disc-val">15%</span></div>
+    <div class="mem-h">What You Will Get</div>
+    <ul class="mem-list">
+      <li><span class="chk">✓</span>Guidance and practical strategies for products reselling.</li>
+      <li><span class="chk">✓</span>Opportunity to become an experienced freelancer.</li>
+      <li><span class="chk">✓</span>Increased commission %.</li>
+      <li><span class="chk">✓</span>Catalogue-based business setup.</li>
+    </ul>
+  </div>
+
+  <!-- ELITE -->
+  <div class="mem-card mem-elite reveal">
+    <div class="mem-badge">3 · Elite Membership ⭐</div>
+    <div class="mem-price">₹4,999</div>
+    <div class="mem-price-label">One-time membership</div>
+    <div class="mem-h">Beneficial For</div>
+    <ul class="mem-list">
+      <li><span class="chk">✓</span>Individuals who are serious to become a part of a hybrid model, including work from home earning, freelancing &amp; business development.</li>
+    </ul>
+    <div class="mem-h">Features</div>
+    <ul class="mem-list">
+      <li><span class="chk">✓</span>Weekly consultation calls + Real-time industry assignments + daily progress tracking</li>
+      <li><span class="chk">✓</span>Our Full E-commerce catalog access</li>
+      <li><span class="chk">✓</span>Domain selection assistance</li>
+      <li><span class="chk">✓</span>Lead generation booster</li>
+      <li><span class="chk">✓</span>Unlock Exclusive partnership deals</li>
+    </ul>
+    <div class="mem-h">Commissions</div>
+    <div class="com-row">
+      <div class="com-box"><div class="com-val">10%</div><div class="com-lbl">ImpactLink</div></div>
+      <div class="com-box"><div class="com-val">20%</div><div class="com-lbl">Course Resell</div></div>
+    </div>
+    <div class="disc-row"><span class="disc-label">ProServices Discount</span><span class="disc-val">20%</span></div>
+    <div class="mem-h">What You Will Get</div>
+    <ul class="mem-list">
+      <li><span class="chk">✓</span>Practical strategies in HarshFin reselling ecosystem.</li>
+      <li><span class="chk">✓</span>Complete e-commerce business setup.</li>
+      <li><span class="chk">✓</span>Priority support.</li>
+      <li><span class="chk">✓</span>Access to advanced digital and financial courses.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- EARNING MODEL -->
+<section id="earning">
+  <div class="reveal">
+    <div class="sec-badge">Earning Model</div>
+    <h2>What Makes Our Earning Model <em>Powerful</em></h2>
+  </div>
+  <ul class="earn-list reveal">
+    <li>Requires no cost in creating E-commerce products &amp; digital courses.</li>
+    <li>Training and guidance are from our end.</li>
+    <li>The earning process starts instantly after joining.</li>
+    <li>High commissions on selling data, products &amp; courses.</li>
+    <li>Discounts on HarshFin services.</li>
+  </ul>
+  <div class="cta-box reveal">
+    <h3>Ready to Start Earning?</h3>
+    <p>Join HarshFin today and start your journey to financial independence from day one.</p>
+    <a href="#contact" class="btn btn-g">Join &amp; Start Earning →</a>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- WHY DIFFERENT -->
+<section id="why">
+  <div class="reveal">
+    <div class="sec-badge">Why HarshFin</div>
+    <h2>Why HarshFin is <em>Different?</em></h2>
+    <p class="intro">The majority of companies operate as Consultancies, lead generation or marketing agencies. Clients have to run to multiple consultants, vendors and freelancers to seek solutions. But HarshFin bridges this big gap by integrating all affordable business solutions within one place — clients can save their money and time instead of relying on scattered services.</p>
+    <p class="intro">Clients can choose from our massive 140+ data categories and reach the right target audience.</p>
+  </div>
+  <div class="why-formula reveal">
+    <p>HarshFin Consulting &amp; Associates =<br>"Consulting + Execution + massive Database collection + Automation + Dual Earning Model"</p>
+  </div>
+  <div class="reveal">
+    <div class="mem-h" style="margin-top:20px">Our Step-by-Step Working Procedure</div>
+    <ol class="why-steps">
+      <li>Our audience place their query.</li>
+      <li>We analyze their problems to suggest the best solutions.</li>
+      <li>Create the strategy depending on the market and business goals.</li>
+      <li>Execute them using the in-built systems.</li>
+      <li>Track growth and optimize the performance.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="reveal">
+    <div class="sec-badge">Our Founder</div>
+    <h2>Words of Wisdom by <em>Harsh Sharma</em></h2>
+  </div>
+  <div class="founder-card reveal">
+    <div class="founder-name">Harsh Sharma</div>
+    <div class="founder-role">Gen Z Entrepreneur · Business Strategist · Consultant</div>
+    <p class="founder-bio">Harsh Sharma is a Gen Z entrepreneur, Business strategist, and business consultant who founded HarshFin Consulting &amp; Associates in Dec 2023. He started with zero business experience and created this rapidly expanding company to solve real business problems. He believes in the power of skills and advises young entrepreneurs to trust their ideas and innovations.</p>
+    <p class="founder-bio">He has designed a complete Growth Funnel, including all essential Business services and leads data. Using his freelancing and business experience of 5+ years, he wrote <strong style="color:var(--gold-l)">"Freelancing Unbound"</strong> for freelancers to show path in their independent journey.</p>
+    <div class="founder-book">
+      <span class="book-ico">📖</span>
+      <p>Author of <strong>"Freelancing Unbound"</strong> — A complete guide for freelancers embarking on their independent journey.</p>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="sec-badge">Contact</div>
+    <h2>Get in <em>Touch</em></h2>
+    <p class="intro">Book a free consultation call or reach out directly. We're here to help you grow.</p>
+  </div>
+  <div class="contact-grid reveal">
+    <a href="mailto:harshfinconsulting@gmail.com" class="contact-item">
+      <div class="contact-ico">✉️</div>
+      <div class="contact-txt">
+        <p>Email</p>
+        <p>harshfinconsulting@gmail.com</p>
+      </div>
+    </a>
+    <a href="tel:+917851971991" class="contact-item">
+      <div class="contact-ico">📞</div>
+      <div class="contact-txt">
+        <p>Phone</p>
+        <p>+91-7851971991</p>
+      </div>
+    </a>
+    <a href="https://linkedin.com" target="_blank" class="contact-item">
+      <div class="contact-ico">💼</div>
+      <div class="contact-txt">
+        <p>LinkedIn</p>
+        <p>Harsh Sharma (HarshFin)</p>
+      </div>
+    </a>
+  </div>
+  <a href="tel:+917851971991" class="btn btn-g reveal">📞 Book a Free Consultation Call</a>
+</section>
+
+<footer>
+  <div class="foot-logo">HarshFin</div>
+  <p style="font-size:12px;color:var(--dim);">© 2024 HarshFin Consulting &amp; Associates. All rights reserved.</p>
+  <p style="font-size:12px;color:var(--dim);margin-top:6px;">India's Top Consulting, Business Growth &amp; Freelancing Platform.</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
